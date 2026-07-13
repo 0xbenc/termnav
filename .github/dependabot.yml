@@ -1,0 +1,30 @@
+version: 2
+
+updates:
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: weekly
+    # Direct deps only: indirect charm modules must move together with
+    # bubbletea, not independently.
+    allow:
+      - dependency-type: direct
+    groups:
+      go-deps:
+        patterns:
+          - "*"
+        update-types:
+          - patch
+          - minor
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+      # Bubble Tea pins and tests the renderer pseudo-version; do not move it
+      # independently of Bubble Tea.
+      - dependency-name: github.com/charmbracelet/ultraviolet
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
