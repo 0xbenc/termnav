@@ -3,7 +3,7 @@ module github.com/0xbenc/termnav
 go 1.26.5
 
 require (
-	charm.land/bubbletea/v2 v2.0.8
+	charm.land/bubbletea/v2 v2.0.9
 	github.com/0xbenc/termtheme v0.2.0
 )
 
